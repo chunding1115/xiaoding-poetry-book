@@ -1,0 +1,65 @@
+{
+  "id": "./",
+  "name": "小鼎的摘诗本",
+  "short_name": "小鼎的摘诗本",
+  "description": "从先秦到当代，输入一个或几个关键词，在近三万首中外诗歌中摘到恰好懂你的那一首。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f3eee3",
+  "theme_color": "#173a43",
+  "categories": ["books", "lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "翻到月亮",
+      "short_name": "月亮",
+      "url": "./index.html?q=%E6%9C%88%E4%BA%AE",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "翻到雨夜",
+      "short_name": "雨夜",
+      "url": "./index.html?q=%E9%9B%A8%E5%A4%9C",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

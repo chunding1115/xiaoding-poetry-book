@@ -1,0 +1,402 @@
+{
+  "generatedAt": "2026-12-12T17:17:37.726Z",
+  "total": 28344,
+  "categories": {
+    "古典": 24180,
+    "现代": 4152,
+    "外国": 12
+  },
+  "eras": {
+    "1609": 1,
+    "1686": 1,
+    "1780": 1,
+    "1803": 1,
+    "1807": 1,
+    "1857": 1,
+    "1861": 1,
+    "1892": 1,
+    "1902": 1,
+    "1903": 1,
+    "1916": 2,
+    "1920": 1,
+    "1923": 1,
+    "1924": 1,
+    "1925": 2,
+    "1926": 1,
+    "1927": 2,
+    "1928": 1,
+    "1934": 1,
+    "唐": 10121,
+    "清": 259,
+    "元": 3,
+    "明": 2,
+    "宋": 12997,
+    "五代": 493,
+    "先秦": 305,
+    "当代": 4142
+  },
+  "kinds": {
+    "五言绝句": 1246,
+    "七言绝句": 2332,
+    "五言古诗": 3402,
+    "七言古诗": 1132,
+    "五言律诗": 4869,
+    "词": 19,
+    "七言律诗": 2622,
+    "散曲 · 小令": 2,
+    "新诗": 4151,
+    "外国诗": 12,
+    "赋": 10,
+    "四言古诗": 575,
+    "三言古诗": 85,
+    "六言古诗": 83,
+    "八言古诗": 21,
+    "歌行 · 五言": 29,
+    "歌行 · 七言": 37,
+    "歌行 · 三言": 2,
+    "九言古诗": 7,
+    "乐府 · 七言": 11,
+    "乐府 · 五言": 6,
+    "词 · 长调": 1171,
+    "词 · 小令": 4780,
+    "词 · 中调": 1428,
+    "四言诗": 305,
+    "10言古诗": 4,
+    "11言古诗": 1,
+    "12言古诗": 2
+  },
+  "duplicatesRemoved": 4,
+  "rejectedRecords": 116,
+  "sources": [
+    {
+      "source": "全唐诗",
+      "era": "唐",
+      "downloaded": 1000,
+      "accepted": 996,
+      "rejected": 4
+    },
+    {
+      "source": "全唐诗",
+      "era": "唐",
+      "downloaded": 1000,
+      "accepted": 999,
+      "rejected": 1
+    },
+    {
+      "source": "全唐诗",
+      "era": "唐",
+      "downloaded": 1000,
+      "accepted": 999,
+      "rejected": 1
+    },
+    {
+      "source": "全唐诗",
+      "era": "唐",
+      "downloaded": 1000,
+      "accepted": 989,
+      "rejected": 11
+    },
+    {
+      "source": "全唐诗",
+      "era": "唐",
+      "downloaded": 1000,
+      "accepted": 996,
+      "rejected": 4
+    },
+    {
+      "source": "全宋诗",
+      "era": "宋",
+      "downloaded": 1000,
+      "accepted": 960,
+      "rejected": 40
+    },
+    {
+      "source": "全宋诗",
+      "era": "宋",
+      "downloaded": 1000,
+      "accepted": 984,
+      "rejected": 16
+    },
+    {
+      "source": "全宋词",
+      "era": "宋",
+      "downloaded": 1000,
+      "accepted": 982,
+      "rejected": 18
+    },
+    {
+      "source": "全宋词",
+      "era": "宋",
+      "downloaded": 1000,
+      "accepted": 976,
+      "rejected": 24
+    },
+    {
+      "source": "诗经",
+      "era": "先秦",
+      "downloaded": 305,
+      "accepted": 305,
+      "rejected": 0
+    },
+    {
+      "source": "南唐二主词",
+      "era": "五代",
+      "downloaded": 45,
+      "accepted": 44,
+      "rejected": 1
+    },
+    {
+      "source": "纳兰性德诗集",
+      "era": "清",
+      "downloaded": 258,
+      "accepted": 258,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 48,
+      "accepted": 48,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 50,
+      "accepted": 50,
+      "rejected": 0
+    },
+    {
+      "source": "花间集",
+      "era": "五代",
+      "downloaded": 49,
+      "accepted": 49,
+      "rejected": 0
+    }
+  ],
+  "modernCollection": {
+    "downloaded": 4360,
+    "curated": 4328,
+    "rejected": 32,
+    "selected": 4142,
+    "uniqueAuthors": 495,
+    "files": [
+      {
+        "file": "0-49.json",
+        "downloaded": 614
+      },
+      {
+        "file": "50-99.json",
+        "downloaded": 479
+      },
+      {
+        "file": "100-149.json",
+        "downloaded": 334
+      },
+      {
+        "file": "150-199.json",
+        "downloaded": 333
+      },
+      {
+        "file": "200-249.json",
+        "downloaded": 587
+      },
+      {
+        "file": "250-299.json",
+        "downloaded": 339
+      },
+      {
+        "file": "300-349.json",
+        "downloaded": 349
+      },
+      {
+        "file": "350-399.json",
+        "downloaded": 400
+      },
+      {
+        "file": "400-449.json",
+        "downloaded": 434
+      },
+      {
+        "file": "450-499.json",
+        "downloaded": 491
+      }
+    ]
+  },
+  "expansionCollection": {
+    "added": 14172,
+    "groups": {
+      "tang": {
+        "available": 5974,
+        "selected": 5100,
+        "authors": 284
+      },
+      "song-shi": {
+        "available": 4784,
+        "selected": 4400,
+        "authors": 270
+      },
+      "song-ci": {
+        "available": 4812,
+        "selected": 4672,
+        "authors": 308
+      }
+    },
+    "sources": [
+      {
+        "source": "全唐诗",
+        "era": "唐",
+        "file": "tang-expand-5000",
+        "downloaded": 1000,
+        "accepted": 985
+      },
+      {
+        "source": "全唐诗",
+        "era": "唐",
+        "file": "tang-expand-6000",
+        "downloaded": 1000,
+        "accepted": 997
+      },
+      {
+        "source": "全唐诗",
+        "era": "唐",
+        "file": "tang-expand-7000",
+        "downloaded": 1000,
+        "accepted": 998
+      },
+      {
+        "source": "全唐诗",
+        "era": "唐",
+        "file": "tang-expand-8000",
+        "downloaded": 1000,
+        "accepted": 997
+      },
+      {
+        "source": "全唐诗",
+        "era": "唐",
+        "file": "tang-expand-9000",
+        "downloaded": 1000,
+        "accepted": 997
+      },
+      {
+        "source": "全唐诗",
+        "era": "唐",
+        "file": "tang-expand-10000",
+        "downloaded": 1000,
+        "accepted": 1000
+      },
+      {
+        "source": "全宋诗",
+        "era": "宋",
+        "file": "song-shi-expand-2000",
+        "downloaded": 1000,
+        "accepted": 917
+      },
+      {
+        "source": "全宋诗",
+        "era": "宋",
+        "file": "song-shi-expand-3000",
+        "downloaded": 1000,
+        "accepted": 960
+      },
+      {
+        "source": "全宋诗",
+        "era": "宋",
+        "file": "song-shi-expand-4000",
+        "downloaded": 1000,
+        "accepted": 970
+      },
+      {
+        "source": "全宋诗",
+        "era": "宋",
+        "file": "song-shi-expand-5000",
+        "downloaded": 1000,
+        "accepted": 969
+      },
+      {
+        "source": "全宋诗",
+        "era": "宋",
+        "file": "song-shi-expand-6000",
+        "downloaded": 1000,
+        "accepted": 968
+      },
+      {
+        "source": "全宋词",
+        "era": "宋",
+        "file": "song-ci-expand-2000",
+        "downloaded": 1000,
+        "accepted": 962
+      },
+      {
+        "source": "全宋词",
+        "era": "宋",
+        "file": "song-ci-expand-3000",
+        "downloaded": 1000,
+        "accepted": 946
+      },
+      {
+        "source": "全宋词",
+        "era": "宋",
+        "file": "song-ci-expand-4000",
+        "downloaded": 1000,
+        "accepted": 958
+      },
+      {
+        "source": "全宋词",
+        "era": "宋",
+        "file": "song-ci-expand-5000",
+        "downloaded": 1000,
+        "accepted": 975
+      },
+      {
+        "source": "全宋词",
+        "era": "宋",
+        "file": "song-ci-expand-6000",
+        "downloaded": 1000,
+        "accepted": 971
+      }
+    ]
+  }
+}

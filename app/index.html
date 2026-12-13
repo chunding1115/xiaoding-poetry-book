@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#173a43">
+    <meta name="description" content="输入关键词，从古典、现代与外国诗歌中寻一首恰好懂你的诗。">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="小鼎的摘诗本">
+    <title>小鼎的摘诗本</title>
+    <script>
+      if (new URLSearchParams(window.location.search).get("native") === "1") {
+        document.documentElement.classList.add("native-app");
+      }
+    </script>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./fonts.css">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-atmosphere" aria-hidden="true">
+      <span class="wash wash-one"></span>
+      <span class="wash wash-two"></span>
+      <span class="grain"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="小鼎的摘诗本首页">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./icons/icon-192.png" alt="">
+        </span>
+        <span class="brand-name">小鼎的摘诗本</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button
+          class="script-switch"
+          id="scriptToggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="当前为简体中文，点击切换为繁体中文"
+        >
+          <span class="script-thumb" aria-hidden="true"></span>
+          <span class="script-choice script-choice-simple">简</span>
+          <span class="script-choice script-choice-traditional">繁</span>
+        </button>
+
+        <button class="install-button" id="installButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"></path>
+          </svg>
+          <span>安装</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            一诗一会 · 离线可读
+          </p>
+          <h1 id="pageTitle"><span class="title-preface">风翻动小鼎的摘诗本，</span><em>这一页写着什么</em></h1>
+          <p class="intro">从先秦到当代，寻找与你此刻相合的诗句。应用会联同意象、近义词与时代体裁，优先呈现多个关键词同时命中的作品。</p>
+        </div>
+
+        <p class="compact-heading" id="compactHeading" hidden>
+          风翻动小鼎的摘诗本，<span>这一页写着什么</span>
+        </p>
+
+        <form class="search-form" id="searchForm" role="search">
+          <label class="sr-only" for="keywordInput">输入一个或几个关键词</label>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </span>
+          <input
+            id="keywordInput"
+            name="keywords"
+            type="search"
+            inputmode="search"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="试试：铜器 黄昏"
+            enterkeyhint="search"
+            maxlength="80"
+          >
+          <button class="search-button" id="searchButton" type="submit">
+            <span>摘一首</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div class="result-toolbar" id="resultToolbar" hidden>
+          <button class="next-button" id="nextButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 7v5h-5M19.2 12a7.5 7.5 0 1 0-1.8 4.9"></path>
+            </svg>
+            <span>换一首</span>
+            <small id="resultCounter">01 / 01</small>
+          </button>
+          <div class="secondary-actions">
+            <button class="icon-action" id="saveButton" type="button" aria-label="收藏这首诗" title="收藏">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.5 3.75h11v17L12 17.5l-5.5 3.25z"></path>
+              </svg>
+            </button>
+            <button class="icon-action" id="copyButton" type="button" aria-label="复制这首诗" title="复制">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="11" height="12" rx="2"></rect>
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path>
+              </svg>
+            </button>
+            <button class="icon-action" id="shareButton" type="button" aria-label="分享这首诗" title="分享">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="2.5"></circle>
+                <circle cx="6" cy="12" r="2.5"></circle>
+                <circle cx="18" cy="19" r="2.5"></circle>
+                <path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="prompt-row" aria-label="关键词示例">
+          <span class="prompt-label">不妨试试</span>
+          <div class="prompt-chips">
+            <button type="button" class="prompt-chip" data-query="蓝色 忧郁 眼睛">蓝色 · 忧郁</button>
+            <button type="button" class="prompt-chip" data-query="铜器 黄昏">铜器 · 黄昏</button>
+            <button type="button" class="prompt-chip" data-query="宋词 雨夜">宋词 · 雨夜</button>
+            <button type="button" class="prompt-chip" data-query="诗经 爱情">诗经 · 爱情</button>
+            <button type="button" class="prompt-chip" data-query="现代诗 城市">现代诗 · 城市</button>
+            <button type="button" class="prompt-chip" data-query="短诗 月亮">短诗 · 月光</button>
+          </div>
+        </div>
+
+        <p class="library-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="libraryCount">28,344</span> 首中外诗作 · 完全离线 · 无广告
+        </p>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="resultHeading" hidden>
+        <div class="result-heading-row">
+          <div>
+            <p class="result-kicker" id="resultKicker">为你摘到</p>
+            <h2 class="sr-only" id="resultHeading">为你找到的诗</h2>
+            <p class="result-context" id="resultContext" aria-live="polite">愿你在此刻，读到恰好的句子。</p>
+          </div>
+          <p class="match-summary" id="matchSummary"></p>
+        </div>
+
+        <article class="poem-card" id="poemCard">
+          <span class="card-corner card-corner-top" aria-hidden="true"></span>
+          <span class="card-corner card-corner-bottom" aria-hidden="true"></span>
+          <span class="card-watermark" aria-hidden="true">诗</span>
+
+          <header class="poem-heading">
+            <div class="poem-tags">
+              <span class="category-tag" id="categoryTag">古典 · 唐</span>
+              <span class="match-tag" id="matchTag" hidden></span>
+            </div>
+            <h3 class="poem-title" id="poemTitle"></h3>
+            <p class="poem-byline" id="poemByline"></p>
+          </header>
+
+          <div class="poem-body" id="poemBody"></div>
+        </article>
+
+        <p class="result-footnote" id="resultFootnote">
+          每一次搜索，都只在你的设备上完成。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>小鼎的摘诗本</span>
+      <span class="footer-seal" aria-hidden="true">诗</span>
+      <span>愿有诗句，与你相逢。</span>
+    </footer>
+
+    <dialog class="install-dialog" id="installDialog">
+      <form method="dialog">
+        <button class="dialog-close" value="close" aria-label="关闭安装说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </form>
+      <span class="dialog-mark" aria-hidden="true">
+        <img src="./icons/icon-192.png" alt="">
+      </span>
+      <p class="dialog-eyebrow">像翻开一页诗一样，打开摘诗本</p>
+      <h2>安装到手机主屏</h2>
+      <div id="installInstructions"></div>
+      <button class="dialog-primary" id="dialogInstallButton" type="button" hidden>立即安装</button>
+      <p class="dialog-tip">安装后可全屏使用，并在离线时继续读诗。</p>
+    </dialog>
+
+    <dialog class="share-dialog" id="shareDialog">
+      <form method="dialog">
+        <button class="dialog-close" value="close" aria-label="关闭分享选项">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </form>
+      <p class="dialog-eyebrow">分享这一页</p>
+      <h2>把诗送给一个人</h2>
+
+      <div class="share-preview-card">
+        <div class="share-preview-brand">
+          <img src="./icons/icon-192.png" alt="">
+          <span>小鼎的摘诗本</span>
+        </div>
+        <h3 id="sharePreviewTitle"></h3>
+        <p class="share-preview-byline" id="sharePreviewByline"></p>
+        <div class="share-preview-body" id="sharePreviewBody"></div>
+        <p class="share-preview-keywords" id="sharePreviewKeywords" hidden></p>
+      </div>
+
+      <label class="share-keyword-toggle" id="shareKeywordToggleLabel">
+        <span>附上关键词</span>
+        <input type="checkbox" id="shareKeywordToggle">
+        <span class="toggle-track" aria-hidden="true">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+
+      <div class="share-actions">
+        <button class="share-secondary" id="copyShareText" type="button">复制文本</button>
+        <button class="share-primary" id="generateShareImage" type="button">生成分享图片</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./poems.js"></script>
+    <script src="./search.js"></script>
+    <script src="./opencc.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
