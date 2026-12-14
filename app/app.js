@@ -3,6 +3,7 @@
 
   const poems = window.POEMS || [];
   const search = window.XunshiSearch;
+  const poemById = new Map(poems.map((poem) => [poem.id, poem]));
 
   const elements = {
     searchForm: document.querySelector("#searchForm"),
@@ -26,6 +27,12 @@
     shareButton: document.querySelector("#shareButton"),
     resultFootnote: document.querySelector("#resultFootnote"),
     libraryCount: document.querySelector("#libraryCount"),
+    favoritesButton: document.querySelector("#favoritesButton"),
+    favoritesCount: document.querySelector("#favoritesCount"),
+    favoritesDialog: document.querySelector("#favoritesDialog"),
+    favoritesSummary: document.querySelector("#favoritesSummary"),
+    favoritesList: document.querySelector("#favoritesList"),
+    favoritesEmpty: document.querySelector("#favoritesEmpty"),
     scriptToggle: document.querySelector("#scriptToggle"),
     installButton: document.querySelector("#installButton"),
     installDialog: document.querySelector("#installDialog"),
@@ -48,6 +55,7 @@
     currentIndex: 0,
     searchResult: null,
     query: "",
+    mode: "search",
     script: loadScriptPreference(),
     saved: loadSavedPoems()
   };
@@ -156,6 +164,88 @@
       .sort((a, b) => a.rank - b.rank);
   }
 
+  function favoritePoems() {
+    return [...state.saved]
+      .reverse()
+      .map((id) => poemById.get(id))
+      .filter(Boolean);
+  }
+
+  function updateFavoritesCount() {
+    const count = favoritePoems().length;
+    elements.favoritesCount.textContent = count > 99 ? "99+" : String(count);
+    elements.favoritesCount.classList.toggle("is-zero", count === 0);
+    elements.favoritesButton.setAttribute(
+      "aria-label",
+      count > 0 ? `我的收藏，共 ${count} 首` : "我的收藏"
+    );
+  }
+
+  function renderFavoritesList() {
+    const favorites = favoritePoems();
+    elements.favoritesList.replaceChildren();
+    elements.favoritesSummary.textContent =
+      favorites.length > 0 ? `共 ${favorites.length} 首，最近收藏的排在前面。` : "";
+    elements.favoritesEmpty.hidden = favorites.length > 0;
+    elements.favoritesList.hidden = favorites.length === 0;
+
+    favorites.forEach((poem) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "favorite-item";
+      button.setAttribute("aria-label", `阅读收藏：${poem.title}`);
+
+      const title = document.createElement("span");
+      title.className = "favorite-item-title";
+      title.textContent = poem.title;
+
+      const meta = document.createElement("span");
+      meta.className = "favorite-item-meta";
+      meta.textContent = `${poem.author} · ${categoryText(poem)}`;
+
+      const mark = document.createElement("span");
+      mark.className = "favorite-item-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "◆";
+
+      button.append(title, meta, mark);
+      button.addEventListener("click", () => {
+        elements.favoritesDialog.close();
+        showSavedPoem(poem.id);
+      });
+      elements.favoritesList.appendChild(button);
+    });
+  }
+
+  function openFavoritesDialog() {
+    renderFavoritesList();
+    if (typeof elements.favoritesDialog.showModal === "function") {
+      elements.favoritesDialog.showModal();
+    }
+  }
+
+  function showSavedPoem(poemId) {
+    const favorites = favoritePoems();
+    if (!favorites.length) return;
+    const index = Math.max(0, favorites.findIndex((poem) => poem.id === poemId));
+    state.mode = "saved";
+    state.query = "";
+    state.searchResult = null;
+    state.candidates = favorites.map((poem) => ({
+      poem,
+      matchedLabels: [],
+      directMatchedCount: 0
+    }));
+    state.currentIndex = index;
+    elements.keywordInput.value = "";
+    elements.results.hidden = false;
+    elements.compactHeading.hidden = false;
+    elements.resultToolbar.hidden = false;
+    document.body.classList.add("has-results");
+    renderPoem({ animate: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function categoryText(poem) {
     if (poem.category === "外国") {
       return `外国 · ${poem.country}`;
@@ -176,6 +266,16 @@
 
   function setResultMeta(entry) {
     const poem = entry.poem;
+    if (state.mode === "saved") {
+      elements.resultKicker.textContent = "收藏诗页";
+      elements.resultContext.textContent = "这是你留在摘诗本里的一页。";
+      elements.matchSummary.textContent = `${state.currentIndex + 1} / ${state.candidates.length} 首收藏`;
+      elements.matchTag.hidden = true;
+      elements.matchTag.textContent = "";
+      elements.resultFootnote.textContent = "收藏内容保存在你的设备上。";
+      return;
+    }
+
     const result = state.searchResult;
     const conceptCount = result ? result.concepts.length : 0;
     const matchedCount = entry.matchedLabels.length;
@@ -252,7 +352,12 @@
     elements.resultCounter.textContent = `${position} / ${total}`;
 
     setResultMeta(entry);
-    document.title = state.query ? `${state.query} · 小鼎的摘诗本` : "小鼎的摘诗本";
+    document.title =
+      state.mode === "saved"
+        ? `${poem.title} · 收藏 · 小鼎的摘诗本`
+        : state.query
+          ? `${state.query} · 小鼎的摘诗本`
+          : "小鼎的摘诗本";
   }
 
   function runSearch(rawQuery, options) {
@@ -265,6 +370,7 @@
     }
 
     const result = search.rankPoems(poems, query);
+    state.mode = "search";
     state.query = query;
     state.searchResult = result;
     state.candidates = result.candidates;
@@ -342,9 +448,11 @@
     const entry = state.candidates[state.currentIndex];
     if (!entry) return;
     const id = entry.poem.id;
+    let removed = false;
 
     if (state.saved.has(id)) {
       state.saved.delete(id);
+      removed = true;
       showToast("已取消收藏");
     } else {
       state.saved.add(id);
@@ -352,6 +460,31 @@
     }
 
     persistSavedPoems();
+    updateFavoritesCount();
+    renderFavoritesList();
+
+    if (state.mode === "saved" && removed) {
+      const remaining = favoritePoems();
+      if (!remaining.length) {
+        state.mode = "search";
+        state.query = "";
+        state.candidates = [];
+        elements.results.hidden = true;
+        elements.compactHeading.hidden = true;
+        elements.resultToolbar.hidden = true;
+        document.body.classList.remove("has-results");
+        elements.keywordInput.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      state.candidates = remaining.map((poem) => ({
+        poem,
+        matchedLabels: [],
+        directMatchedCount: 0
+      }));
+      state.currentIndex = Math.min(state.currentIndex, remaining.length - 1);
+    }
+
     renderPoem({ animate: false });
   }
 
@@ -681,6 +814,7 @@
     });
 
     elements.nextButton.addEventListener("click", showNextPoem);
+    elements.favoritesButton.addEventListener("click", openFavoritesDialog);
     elements.scriptToggle.addEventListener("click", toggleScript);
     elements.saveButton.addEventListener("click", toggleSaved);
     elements.copyButton.addEventListener("click", () => {
@@ -750,6 +884,7 @@
     elements.compactHeading.hidden = true;
     elements.resultToolbar.hidden = true;
     document.body.classList.remove("has-results");
+    updateFavoritesCount();
     updateScriptToggle(false);
     bindEvents();
     setupInstallExperience();
