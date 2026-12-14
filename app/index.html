@@ -49,6 +49,13 @@
           <span class="script-choice script-choice-traditional">繁</span>
         </button>
 
+        <button class="favorites-button" id="favoritesButton" type="button" aria-label="我的收藏">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 3.75h11v17L12 17.5l-5.5 3.25z"></path>
+          </svg>
+          <span class="favorites-count" id="favoritesCount">0</span>
+        </button>
+
         <button class="install-button" id="installButton" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"></path>
@@ -240,6 +247,24 @@
       <div class="share-actions">
         <button class="share-secondary" id="copyShareText" type="button">复制文本</button>
         <button class="share-primary" id="generateShareImage" type="button">生成分享图片</button>
+      </div>
+    </dialog>
+
+    <dialog class="favorites-dialog" id="favoritesDialog">
+      <form method="dialog">
+        <button class="dialog-close" value="close" aria-label="关闭收藏列表">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </form>
+      <p class="dialog-eyebrow">我的收藏</p>
+      <h2>留在诗页里的句子</h2>
+      <p class="favorites-summary" id="favoritesSummary"></p>
+      <div class="favorites-list" id="favoritesList"></div>
+      <div class="favorites-empty" id="favoritesEmpty" hidden>
+        <span aria-hidden="true">诗</span>
+        <p>还没有收藏。<br>读到喜欢的诗，点一下书签就会留在这里。</p>
       </div>
     </dialog>
 
