@@ -1,4 +1,4 @@
-const CACHE_NAME = "xunshi-shell-v2.5.0";
+const CACHE_NAME = "xunshi-shell-v2.6.0";
 const APP_SHELL = [
   "./",
   "./index.html",
